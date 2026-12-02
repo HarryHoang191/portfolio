@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-artifact
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Motion workspace: installs, renders and captures are regenerated (see motion/README.md)
+motion/node_modules
+motion/out
+motion/public/echarge
+motion/public/zoofit
+motion/public/supp/boards
+
+# Kept on this machine only, out of the public repo:
+# working notes and drafts (they name internal briefs, repos and open questions),
+/CLAUDE.md
+/content/
+/src/data/*.local.ts
+# the loop workspace (its capture scripts read private work folders; the rendered loops are in public/media),
+/motion/
+# old builds and screenshots, and editor/tool settings (including the Figma Code Layer link).
+/archive/
+/preview/
+/.claude/
+/.figma/
