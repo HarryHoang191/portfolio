@@ -4,6 +4,8 @@ The portfolio of Harry Hoang, a product designer in Sydney. It is black and whit
 
 Every screen and loop on the site comes from the real prototypes and builds. Nothing is a mock-up.
 
+Live site: **https://harryhoang.pages.dev**
+
 ## Run it
 
 ```bash
@@ -39,7 +41,7 @@ The capture and render workspace is not in this repo, because it reads private w
 
 ## Deploy
 
-The site is deployed on Cloudflare Pages:
+The site is deployed on Cloudflare Pages ([harryhoang.pages.dev](https://harryhoang.pages.dev)):
 
 - Build command: `npm run build`
 - Output directory: `dist`
