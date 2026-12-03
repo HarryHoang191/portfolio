@@ -11,8 +11,10 @@ import { projects } from '../data/projects'
 const take = (slug: string, group: string, n: number) => boards[slug].find((g) => g.name === group)!.frames.slice(0, n)
 
 const COVERS: Record<string, { frames: Frame[]; dark?: boolean }> = {
+  hamlet: { frames: take('hamlet', 'Booking and checkout', 1) },
+  'talent-hub': { frames: take('talent-hub', 'Screens', 1) },
+  'club-lime': { frames: take('club-lime', 'Round 4 · Campaign', 3), dark: true },
   'viva-echarge': { frames: take('viva-echarge', 'One scan', 3) },
-  'zoo-fit': { frames: take('zoo-fit', 'Five brands', 3), dark: true },
   'supp-society': { frames: take('supp-society', 'After, in Flutter', 3) },
   'lc-pharmacy': { frames: take('lc-pharmacy', 'Redesign', 1) },
 }

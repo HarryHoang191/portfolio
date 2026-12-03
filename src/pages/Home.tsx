@@ -19,13 +19,13 @@ export default function Home() {
           </span>
           <span className="line">
             <span style={delay(1)}>
-              mobile products, <span className="dim">end to end.</span>
+              apps and dashboards, <span className="dim">end to end.</span>
             </span>
           </span>
         </h1>
         <div className="hero-side">
           <p className="lead fade" style={delay(3)}>
-            Product designer in Sydney. Four products, every screen captured from the real prototype or build: EV charging, a gym app for five brands, a supplement shop and a pharmacy.
+            Product designer in Sydney. Six products, every screen taken from the real design or build: two dashboards for coworking and hiring, and four phone apps for a gym, EV charging, a supplement shop and a pharmacy.
           </p>
           <div className="btns fade" style={delay(4)}>
             <a className="btn" href="#work">
@@ -65,7 +65,7 @@ export default function Home() {
             Where I’ve <span className="dim">worked</span>
           </h2>
           <p className="lead rv" style={delay(1)}>
-            Logistics software, HR platforms, a pharmacy chain, and now the member apps of a gym group.
+            Logistics software, HR and coworking platforms, a pharmacy chain, and now the member apps of a gym group.
           </p>
         </div>
         <ul className="cells">
@@ -87,7 +87,7 @@ export default function Home() {
             Every screen here <span className="dim">is real UI.</span>
           </h2>
           <p className="lead rv" style={delay(1)}>
-            One file for each case study. The screens are captured from the prototypes and builds, and the loops are recorded from the product UI. Nothing here is a mock-up.
+            One file for each case study. The screens come from the design files, prototypes and builds, and the loops are recorded from the product UI. Nothing here is a mock-up.
           </p>
         </Reveal>
         <Reveal>

@@ -1,6 +1,5 @@
-// Turns the captures in motion/public into the images and clips the case studies use (public/work).
+// Turns the captures in motion/public into the images the case studies use (public/work).
 // Usage: npm run media
-import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,18 +29,31 @@ const images = {
     ['echarge/App-Loc-Map.png', 'map'],
     ['echarge/App-Loc-EvDetails-Plugs-hei4.png', 'site'],
   ],
-  zoofit: [
-    ['zoofit/Main.png', 'home'],
-    ['zoofit/Streak.png', 'streak'],
-    ['zoofit/Tier.png', 'tier'],
-    ['zoofit/Achievements.png', 'achievements'],
-    // The five brands from the current Flutter build (brand preview, 2026-12-01). The top is cut off
-    // below the debug environment chip, which only the development build shows.
-    ['zoofit/brands/zoo-signin.png', 'brand-zoo', { top: 340 }],
-    ['zoofit/brands/plus-signin.png', 'brand-plus', { top: 340 }],
-    ['zoofit/brands/clublime-signin.png', 'brand-clublime', { top: 340 }],
-    ['zoofit/brands/hiit-signin.png', 'brand-hiit', { top: 340 }],
-    ['zoofit/brands/worldgym-signin.png', 'brand-worldgym', { top: 340 }],
+  // Club Lime: the refined member app (rounds 1a to 4a) and the weekly streak, captured from the
+  // design canvases with a sample member (motion/capture/clublime.mjs).
+  clublime: [
+    ['clublime/refine-4a-home.png', 'home'],
+    ['clublime/refine-4a-classes.png', 'classes'],
+    ['clublime/refine-4a-club-detail.png', 'club'],
+    ['clublime/refine-4a-coach-health.png', 'health'],
+    ['clublime/refine-4a-coach-health-ai.png', 'health-ai'],
+    ['clublime/refine-4a-edit-profile-sheet.png', 'edit-profile'],
+    ['clublime/refine-3a-class-detail.png', 'class-detail'],
+    ['clublime/refine-3a-classes.png', 'classes-3a'],
+    ['clublime/refine-3a-coach-workouts-accent-fix.png', 'workouts'],
+    ['clublime/refine-1a-home.png', 'round-1a'],
+    ['clublime/refine-1b-home.png', 'round-1b'],
+    ['clublime/refine-1c-home.png', 'round-1c'],
+    ['clublime/refine-2a-home.png', 'round-2a'],
+    ['clublime/streak-refined-1-revised-homepage.png', 'streak-home'],
+    ['clublime/streak-refined-2-streak-detail.png', 'streak-detail'],
+    ['clublime/streak-refined-2b-week-selected-visit-records.png', 'streak-week'],
+    ['clublime/streak-flow-milestone-history.png', 'streak-milestones'],
+    ['clublime/streak-flow-post-visit-update-push.png', 'streak-push'],
+    ['clublime/streak-flow-milestone-celebration-dismissible.png', 'streak-celebration'],
+    ['clublime/streak-flow-empty-state-new-member.png', 'streak-empty'],
+    ['clublime/streak-flow-loading-syncing-stale-error.png', 'streak-states'],
+    ['clublime/streak-refined-card-states.png', 'streak-card-states', { width: 1600 }],
   ],
   supp: [
     ['supp/concept/home.png', 'home', { crop: true }],
@@ -64,7 +76,7 @@ const images = {
   ],
 }
 
-// `npm run media -- brand-` rebuilds only the images whose name contains "brand-" and skips the clips.
+// `npm run media -- streak-` rebuilds only the images whose name contains "streak-".
 const only = process.argv[2]
 
 for (const [slug, list] of Object.entries(images)) {
@@ -77,26 +89,10 @@ for (const [slug, list] of Object.entries(images)) {
       const { width, height } = await img.metadata()
       img = sharp(await img.extract({ left: 0, top: opts.top, width, height: height - opts.top }).png().toBuffer())
     }
-    img = img.resize({ width: 780 })
+    img = img.resize({ width: opts.width ?? 780 })
     // Long scrolling screens are cut to one phone height.
     if (opts.crop) img = sharp(await img.png().toBuffer()).extract({ left: 0, top: 0, width: 780, height: 1688 })
     const info = await img.webp({ quality: 80 }).toFile(path.join(OUT, slug, `${name}.webp`))
     console.log(`${slug}/${name}.webp`, `${info.width}×${info.height}`, `${Math.round(info.size / 1024)} KB`)
   }
-}
-
-// Zoo Fit celebration moments: the captured frames of the real CSS animation, as short clips.
-const moments = [
-  ['started', 135],
-  ['milestone', 165],
-  ['badge', 120],
-]
-for (const [name, count] of only ? [] : moments) {
-  const dir = path.join(SRC, 'zoofit', name)
-  const base = path.join(OUT, 'zoofit', `moment-${name}`)
-  const input = ['-v', 'error', '-y', '-framerate', '30', '-i', path.join(dir, '%04d.jpg'), '-vf', 'scale=624:-2', '-an', '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
-  execFileSync('ffmpeg', [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', `${base}.mp4`])
-  execFileSync('ffmpeg', [...input, '-c:v', 'libsvtav1', '-preset', '5', '-crf', '34', `${base}.av1.mp4`])
-  await sharp(path.join(dir, `${String(count - 1).padStart(4, '0')}.jpg`)).resize({ width: 624 }).webp({ quality: 78 }).toFile(`${base}.webp`)
-  console.log(`zoofit/moment-${name}`, `${Math.round(fs.statSync(`${base}.mp4`).size / 1024)} KB h264`, `${Math.round(fs.statSync(`${base}.av1.mp4`).size / 1024)} KB av1`)
 }

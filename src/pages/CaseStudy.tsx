@@ -203,7 +203,7 @@ export default function CaseStudy() {
       ) : (
         <figure id="screens" className="stage fade" style={delay(5)}>
           <div className="stage-band" style={{ background: p.stage }}>
-            <div className="stage-loop">
+            <div className={`stage-loop${p.device === 'desk' ? ' is-desk' : ''}`}>
               <Loop src={p.loop.src} label={p.title} eager />
             </div>
           </div>
@@ -263,7 +263,7 @@ export default function CaseStudy() {
                 </div>
                 {d.table && <DataTable table={d.table} />}
                 {d.shots.length > 0 && (
-                  <div className={`shots rv${d.shots.some((s) => s.wide) ? ' shots--wide' : ''}`} style={delay(2)}>
+                  <div className={`shots rv${d.shots.some((s) => s.wide || s.half) ? ' shots--wide' : ''}`} style={delay(2)}>
                     {d.shots.map((shot) => (
                       <Figure key={shot.src} shot={shot} />
                     ))}
@@ -369,7 +369,7 @@ export default function CaseStudy() {
           <span className="next-title">
             {next.title} <i aria-hidden>→</i>
           </span>
-          <span className="next-shot" aria-hidden style={{ background: nextShot?.bg ?? next.stage }}>
+          <span className={`next-shot${next.device === 'desk' ? ' is-desk' : ''}`} aria-hidden style={{ background: nextShot?.bg ?? next.stage }}>
             <img src={nextShot?.src ?? `${next.loop.src}.webp`} alt="" loading="lazy" className={nextShot ? 'is-phone' : undefined} />
           </span>
         </span>

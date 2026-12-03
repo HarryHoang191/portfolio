@@ -4,7 +4,8 @@
 
 import { asset } from './asset'
 
-export type Shot = { src: string; alt: string; caption?: string; wide?: boolean }
+/** `wide` takes the full width (desktop screens); `half` sits two to a row beside other wide or half shots. */
+export type Shot = { src: string; alt: string; caption?: string; wide?: boolean; half?: boolean }
 
 export type Metric = { value: number; decimals?: number; suffix?: string; from?: number; label: string }
 
@@ -28,6 +29,8 @@ export type Project = {
   platforms: string
   /** The product's own colour. Only ever a small mark (the dot before the title), never text. */
   color: string
+  /** 'desk' for a desktop product: its loop is 16:10 instead of a 4:5 phone card. */
+  device?: 'desk'
   /** Colour of the loop card (it is baked into the video). */
   stage: string
   loop: { src: string; note: string }
@@ -58,9 +61,324 @@ export type Project = {
 
 const w = (slug: string, name: string) => asset(`/work/${slug}/${name}.webp`)
 const lc = (name: string) => asset(`/images/lc-${name}-1600.webp`)
-const brand = (id: string) => w('zoofit', `brand-${id}`)
 
 export const projects: Project[] = [
+  {
+    slug: 'hamlet',
+    title: 'Hamlet',
+    short: 'Coworking platform, web',
+    kind: 'Coworking operations · admin dashboard and member booking on the web',
+    platforms: 'Web: desktop, tablet, phone',
+    color: '#2448d8',
+    client: 'Hamlet, with Mystic Lab',
+    role: 'UI/UX Designer',
+    year: '2024–2026',
+    status: 'Launched',
+    device: 'desk',
+    summary:
+      'A coworking platform where space owners run desks, rooms and memberships, and members book them. I designed the admin scheduling, the checkout, recurring bookings, conflict checks, inventory and check-in.',
+    stage: '#f5f5f5',
+    loop: { src: asset('/media/hamlet'), note: 'Real screens from the design file' },
+    headline: ['Every desk, room and booking', 'in one place, for staff and members'],
+    lede: 'Hamlet is a coworking platform. Space owners use it to run their spaces, and members use it to reserve a desk or a room, register a membership and manage their bookings. Every gap the founders brought sat somewhere between a member’s booking and the staff who make it happen.',
+    myRole: [
+      'I designed Hamlet’s flows and screens at Mystic Lab, from research and the user flow to high-fidelity screens, the design system and usability testing.',
+    ],
+    problem: {
+      title: 'One platform, two very different users',
+      body: 'A first-time member booking a desk for the morning and an operations manager who lives in the platform all day use the same product. Both were losing time to it.',
+      points: [
+        { title: 'No single view', body: 'Teams ran desks, rooms and offices without one view of every resource and its bookings.' },
+        { title: 'Long, opaque booking', body: 'Members gave up on reservations because the flow felt long and they could not see where it ended.' },
+        { title: 'Phone and web drifted apart', body: 'The same booking behaved differently on a phone.' },
+        { title: 'The manual work still exists', body: 'Staff already had routines for check-in and clashes. The screens had to fit them, not replace them.' },
+      ],
+    },
+    decisions: [
+      {
+        title: 'Every desk on one grid.',
+        body: 'The bookings view lists each resource down the side and the days across the top, with every booking as a block in its row. Staff see who sits where today and what is free this week without opening a single booking.',
+        shots: [{ src: w('hamlet', 'bookings'), alt: 'Bookings grid with desks down the side, weekdays across and bookings as blocks', caption: 'Desk passes, a week at a glance', wide: true }],
+      },
+      {
+        title: 'A booking is a sheet, not a page.',
+        body: 'Booking a desk opens a sheet over the calendar: a photo of the space, the date, hourly, half-day or full-day, and the total before the button. Repeating the booking is a switch in the same sheet, and the member’s remaining membership days sit next to the total, so they see what the booking will use.',
+        shots: [
+          { src: w('hamlet', 'book-desk'), alt: 'Book a daily flexi desk sheet with date, duration and membership days left', caption: 'Book a flexi desk', half: true },
+          { src: w('hamlet', 'book-repeat'), alt: 'The same sheet with repeat booking switched on: every two weeks on chosen days', caption: 'Repeat, in the same sheet', half: true },
+        ],
+      },
+      {
+        title: 'Checkout in three steps.',
+        body: 'Information, payment, done, with the order summary beside every step. The last step offers to add the booking to Google Calendar, Outlook or iCal and says what happens next.',
+        shots: [
+          { src: w('hamlet', 'checkout-details'), alt: 'Checkout step one: your information, with the order summary on the right', caption: 'Step one of three', wide: true },
+          { src: w('hamlet', 'checkout-payment'), alt: 'Checkout step two: payment details', caption: 'Payment', half: true },
+          { src: w('hamlet', 'checkout-done'), alt: 'Checkout done: order summary and add to calendar', caption: 'Done, and into the calendar', half: true },
+        ],
+      },
+      {
+        title: 'A series can be changed one day at a time.',
+        body: 'Staff add a single day or a weekly series and pick the days of the week. Editing a booking in a series asks first: this instance, or the whole series.',
+        shots: [
+          { src: w('hamlet', 'add-weekly'), alt: 'Add booking sheet with weekly recurring selected and days of the week', caption: 'Weekly, on chosen days', half: true },
+          { src: w('hamlet', 'edit-instance'), alt: 'Edit booking sheet with tabs for this instance and the whole series', caption: 'This instance or the series', half: true },
+        ],
+      },
+      {
+        title: 'Clashes are found before they land.',
+        body: 'When a repeat booking runs into dates that are already taken, a conflict view marks every clash on a month calendar and offers to resolve them automatically. When none are left, it says so.',
+        shots: [
+          { src: w('hamlet', 'conflicts'), alt: 'Conflict dates calendar with clashing bookings marked in red', caption: 'Clashes marked', half: true },
+          { src: w('hamlet', 'conflicts-resolved'), alt: 'The same calendar after the clashes are resolved', caption: 'None left', half: true },
+        ],
+      },
+      {
+        title: 'Inventory with the controls an owner needs.',
+        body: 'Offices, desks, passes, meeting rooms, parking and more, each with occupancy, revenue and target at the top. Adding an item is a four-step wizard: details, controls for leasing, booking, day passes and purchase, what members see on the portal, and settings.',
+        shots: [
+          { src: w('hamlet', 'inventory'), alt: 'Inventory of offices by floor with occupancy, revenue and target figures', caption: 'Inventory', wide: true },
+          { src: w('hamlet', 'item-leasing'), alt: 'Add new item wizard, controls step with leasing controls expanded', caption: 'Controls', half: true },
+          { src: w('hamlet', 'item-portal'), alt: 'Add new item wizard, portal step with images and features', caption: 'What members see', half: true },
+        ],
+      },
+      {
+        title: 'Check-in in one menu.',
+        body: 'The check-in list shows every member booked for the day with their desk and time. One menu per row checks them in or marks a no-show.',
+        shots: [
+          { src: w('hamlet', 'check-ins'), alt: 'Flexi desk check-ins for the day, one row per member', caption: 'Today’s check-ins', half: true },
+          { src: w('hamlet', 'check-ins-no-show'), alt: 'A row’s menu set to no show', caption: 'A no-show, marked', half: true },
+        ],
+      },
+    ],
+    gallery: {
+      label: 'Calendars',
+      title: 'A calendar for each kind of resource',
+      body: 'Day passes, flexi desks and meeting rooms each get the view that suits them: cards for passes, a month for a member’s own bookings, and a week per resource for staff.',
+      shots: [
+        { src: w('hamlet', 'day-passes'), alt: 'Day passes as cards with photos and prices', caption: 'Day passes', wide: true },
+        { src: w('hamlet', 'month'), alt: 'Month calendar of a member’s flexi desk bookings', caption: 'My bookings, by month', wide: true },
+        { src: w('hamlet', 'resources'), alt: 'Resource management week view with bookings per day', caption: 'Resources, by week', wide: true },
+      ],
+    },
+    made: {
+      title: 'From discovery to a design system',
+      body: 'The work moved from research to the user flow, concepts, wireframes, high-fidelity screens, a design system and usability testing.',
+      steps: [
+        { tool: 'Research', title: 'How spaces are run', body: 'Competitor analysis and time with how flexible workspaces operate, so the flows matched the manual work teams already did.' },
+        { tool: 'Figma', title: 'Flows before screens', body: 'User flows and concepts for each booking path, then wireframes, before any high-fidelity screen.' },
+        { tool: 'shadcn/ui', title: 'Design system V2', body: 'Hamlet’s design system extends shadcn/ui tokens, components and patterns to fit the brand and the way the spaces work.' },
+        { tool: 'Responsive', title: 'Desktop, tablet, phone', body: 'Every booking screen was laid out for all three, so a member books the same way on any device.' },
+      ],
+    },
+    outcome: {
+      title: 'What launched',
+      body: [
+        'Membership and day-pass management, and self-service booking for members.',
+        'Members and operators now book through the same flow, on desktop, tablet and phone.',
+      ],
+    },
+  },
+
+  {
+    slug: 'talent-hub',
+    title: 'Talent Hub',
+    short: 'Hiring dashboard, web',
+    kind: 'HR platform · hiring and team dashboard on the web',
+    platforms: 'Web',
+    color: '#3d5afe',
+    client: 'Mystic Lab',
+    role: 'UI/UX Designer',
+    year: '2020–2021',
+    status: 'MVP design',
+    device: 'desk',
+    summary:
+      'The hiring module of an HR platform: openings, candidates moved through five stages, one panel per person, and the team as cards or a table. I took it from research to the MVP screens.',
+    stage: '#f5f5f5',
+    loop: { src: asset('/media/talenthub'), note: 'Real screens from the design file' },
+    headline: ['From discovery to hire,', 'in one place'],
+    lede: 'Talent Hub is the hiring module of an HR platform. Recruiters were screening résumés by hand, running every interview a little differently and chasing candidates across email and chat. The goal was one place to see every opening, every candidate and what to do next.',
+    problem: {
+      title: 'Hiring by hand',
+      body: 'Recruiting ran on manual work, and four things kept slowing it down.',
+      points: [
+        { title: 'Too many applications', body: 'Screening résumés by hand took too long and risked missing the best people.' },
+        { title: 'Uneven interviews', body: 'Without a standard process, candidates were not compared on the same terms.' },
+        { title: 'Scattered conversations', body: 'Messages and documents lived on several platforms, and things waited.' },
+        { title: 'Lost track of progress', body: 'It was hard to see where each candidate stood and what came first.' },
+      ],
+    },
+    decisions: [
+      {
+        title: 'Start the day with what needs doing.',
+        body: 'The dashboard greets the recruiter and puts the day first: team numbers with the change since last month, upcoming interviews, things to do, the schedule and the open jobs with their new candidates.',
+        shots: [{ src: w('talent-hub', 'dashboard'), alt: 'Dashboard with team numbers, upcoming interviews, to-dos, a schedule and the job list', caption: 'Dashboard', wide: true }],
+      },
+      {
+        title: 'Every candidate in a column.',
+        body: 'Each opening shows its new and total candidates. Its candidates sit in five stages, new, phone screen, interview, offered and rejected, and move on by dragging the card.',
+        shots: [{ src: w('talent-hub', 'candidates-slide'), alt: 'Candidates board: openings on the left, candidate cards in stage columns, one card being dragged', caption: 'Candidates management', wide: true }],
+      },
+      {
+        title: 'One candidate, one panel.',
+        body: 'Quickview opens over the board: the current stage with buttons to move the candidate on or back, their details, education, experience and résumé, and the comments and status history underneath.',
+        shots: [{ src: w('talent-hub', 'quickview'), alt: 'Quickview panel for a candidate with stage, details and comments', caption: 'Quickview', wide: true }],
+      },
+      {
+        title: 'The team as cards or a table.',
+        body: 'The same people as a grid of cards or a table with ID, role, phone and join date, switched with one control.',
+        shots: [{ src: w('talent-hub', 'employees-slide'), alt: 'Employees as a grid of cards and as a table', caption: 'Two views of the same list', wide: true }],
+      },
+      {
+        title: 'A job in three steps.',
+        body: 'Opening a role is three short steps instead of one long form.',
+        shots: [{ src: w('talent-hub', 'create-job'), alt: 'Three steps to create a job', caption: 'Create a job', wide: true }],
+      },
+    ],
+    gallery: {
+      label: 'Process',
+      title: 'Research before screens',
+      body: 'A benchmark of three HR platforms and the key findings from it came before the interface, then user stories with acceptance criteria, flows and wireframes.',
+      shots: [
+        { src: w('talent-hub', 'benchmark'), alt: 'Benchmark table comparing three HR platforms', caption: 'Benchmark', wide: true },
+        { src: w('talent-hub', 'findings'), alt: 'Key findings: talent and candidate record, employee dashboard, registration and login', caption: 'Key findings', wide: true },
+      ],
+    },
+    made: {
+      title: 'A grid, one typeface and reusable parts',
+      body: 'The MVP screens sit on a 12-column grid, use one typeface in three weights, and are built from components shared by the dashboard, the board and the team list.',
+      steps: [
+        { tool: 'Benchmark', title: 'Three platforms compared', body: 'Product, audience, pricing, marketing, satisfaction, strengths and weaknesses, side by side.' },
+        { tool: 'User stories', title: 'Stories with acceptance criteria', body: 'Each feature was written as user stories with acceptance criteria before it was drawn.' },
+        { tool: 'Figma', title: 'Flows, then wireframes', body: 'A flow for each task, then wireframes of the dashboard and the candidate board.' },
+        { tool: 'Manrope', title: 'Grid, type, components', body: 'A 12-column grid, Manrope in medium, semibold and bold, and parts reused from screen to screen.' },
+      ],
+    },
+    outcome: {
+      title: 'Where it stands',
+      body: ['The screens on this page are the MVP design.'],
+    },
+  },
+
+  {
+    slug: 'club-lime',
+    title: 'Club Lime',
+    short: 'Gym member app',
+    kind: 'Gym member app · iOS and Android',
+    platforms: 'iOS, Android',
+    color: '#c7f600',
+    client: 'Viva Leisure',
+    role: 'Product Designer',
+    year: '2026',
+    status: 'In design',
+    summary:
+      'Club Lime members already knew where everything was in their app. I kept every screen’s structure and fixed how it read, in four rounds, then designed a weekly streak for it.',
+    stage: '#151515',
+    loop: { src: asset('/media/clublime'), note: 'Screens from the design canvas, with a sample member' },
+    preview: [
+      { src: w('clublime', 'club'), bg: '#151515', alt: 'Club Lime club screen with a capacity ring' },
+      { src: w('clublime', 'streak-home'), bg: '#151515', alt: 'Club Lime home with the weekly streak card' },
+    ],
+    headline: ['Same app, same places,', 'clearer at a glance'],
+    lede: 'Club Lime is one of Viva Leisure’s gym brands, and its member app worked: members knew where to book a class, open the door and check their club. The brief was to keep every screen’s structure, order and positions, and fix how the app read.',
+    problem: {
+      title: 'Everything in its place, nothing standing out',
+      body: 'The app already had its lime on near-black, Montserrat and uppercase headlines. What it lacked was contrast between layers and a job for each colour.',
+      points: [
+        { title: 'Sheets melted into the page', body: 'Sheets and cards relied on borders to stand apart from the background.' },
+        { title: 'The tab bar was easy to miss', body: 'The active tab barely stood out from the other four.' },
+        { title: 'Colour without a job', body: 'Icons came in blue, orange and purple, and none of the colours meant anything.' },
+        { title: 'Too many type sizes', body: 'Screens mixed sizes and weights without a clear order.' },
+      ],
+    },
+    decisions: [
+      {
+        title: 'Keep the map members already know.',
+        body: 'Every screen kept its structure, its order and the position of each element. The five tabs kept their order, and lime stayed on near-black. A member should find the same thing in the same place on the first day.',
+        shots: [],
+      },
+      {
+        title: 'One fix, everywhere.',
+        body: 'One neutral surface scale, base, sheet and raised, so sheets and cards separate from the background without borders doing the work. Icons in one tone. Three type sizes per screen: one headline, one row title, one label.',
+        shots: [
+          { src: w('clublime', 'health'), alt: 'Health insights with rings for activity and mental score on raised cards', caption: 'Coach Health' },
+          { src: w('clublime', 'edit-profile'), alt: 'Edit profile sheet over the coach screen', caption: 'A sheet that stands apart' },
+        ],
+      },
+      {
+        title: 'Three directions on the same five screens.',
+        body: 'Round one tried three ways: Layered, with tone and hairlines, the safest; Tiles, with solid blocks, square corners and a lime block for the active tab; and Club glow, with charcoal walls and lime neon taken from photos of the clubs. Round two kept Club glow without the glow, and saved lime for section headings, the active tab, the main action and progress.',
+        shots: [
+          { src: w('clublime', 'round-1a'), alt: 'Home in the Layered direction', caption: '1 · Layered' },
+          { src: w('clublime', 'round-1b'), alt: 'Home in the Tiles direction with a lime membership card', caption: '1 · Tiles' },
+          { src: w('clublime', 'round-1c'), alt: 'Home in the Club glow direction', caption: '1 · Club glow' },
+          { src: w('clublime', 'round-2a'), alt: 'Home in round two with a halftone header', caption: '2 · No glow' },
+        ],
+      },
+      {
+        title: 'Round three: the iOS layouts, and the corners.',
+        body: 'Club detail, Classes and Class detail were rebuilt in the round-two language. The coloured side border on cards was clipped by the corner radius, so it became a rounded bar inside the padding that never meets the corner.',
+        shots: [
+          { src: w('clublime', 'classes-3a'), alt: 'Classes with upcoming bookings and a timetable', caption: 'Classes' },
+          { src: w('clublime', 'class-detail'), alt: 'Class detail with available spots and class facts', caption: 'Class detail' },
+          { src: w('clublime', 'workouts'), alt: 'Workouts with a profile card marked by an inset accent bar', caption: 'The inset accent bar' },
+        ],
+      },
+      {
+        title: 'Round four: the campaign’s voice.',
+        body: 'The last round brings in Club Lime’s poster campaign: heavy condensed italic headlines, in the closest free typeface to the posters’ own, a working green with lime kept for the active tab, booked states, the chosen date and the main button, square 6-pixel corners, and a standard tab bar flush to the bottom.',
+        shots: [
+          { src: w('clublime', 'home'), alt: 'Home with promotions, quick actions, music and nearby clubs', caption: 'Home' },
+          { src: w('clublime', 'classes'), alt: 'Book classes with a date strip and class cards', caption: 'Book classes' },
+          { src: w('clublime', 'club'), alt: 'Club detail with a capacity ring and opening facts', caption: 'Club detail' },
+        ],
+      },
+    ],
+    chapter: {
+      label: 'Chapter',
+      title: 'A weekly streak, counted honestly',
+      body: 'Club Lime’s streak counts weeks, not days: one confirmed visit between Monday and Sunday earns the week. Every screen was designed around one worked example, seven weeks in a row with this week already complete, so every figure and date agrees from screen to screen.',
+      points: [
+        { title: 'Segments count weeks', body: 'An eight-week milestone is eight segments: seven filled, one outlined for the week still to come.' },
+        { title: 'A booking is not a visit', body: 'The next-booking card sits under the streak and says plainly that booking does not complete a week. A confirmed visit does.' },
+        { title: 'A protected week says so', body: 'It keeps the count without pretending the member came. When a streak ends, the history and the best streak stay.' },
+        { title: 'Never zero by accident', body: 'Loading shows no figure, syncing keeps the last confirmed count, and an error says progress has not been lost.' },
+      ],
+    },
+    gallery: {
+      label: 'Streak',
+      title: 'The streak, screen by screen',
+      body: 'From the homepage card to the record of each visit, and the moments around it.',
+      shots: [
+        { src: w('clublime', 'streak-home'), alt: 'Home with the weekly streak card: seven weeks in a row, this week complete', caption: 'Home' },
+        { src: w('clublime', 'streak-detail'), alt: 'Weekly streak detail with progress to eight weeks and attendance', caption: 'Streak detail' },
+        { src: w('clublime', 'streak-week'), alt: 'All weeks, one selected to show its recorded visits', caption: 'A week’s visits' },
+        { src: w('clublime', 'streak-milestones'), alt: 'Milestone history at four, eight, twelve, twenty-six and fifty-two weeks', caption: 'Milestones' },
+        { src: w('clublime', 'streak-celebration'), alt: 'Eight weeks straight celebration sheet', caption: 'Eight weeks straight' },
+        { src: w('clublime', 'streak-push'), alt: 'Lock screen notifications for a confirmed visit and a milestone', caption: 'After the visit' },
+        { src: w('clublime', 'streak-empty'), alt: 'A new member’s streak: start your first week', caption: 'A new member' },
+        { src: w('clublime', 'streak-states'), alt: 'The streak card while loading, syncing, out of date and unavailable', caption: 'Card states' },
+      ],
+    },
+    made: {
+      title: 'Every round on one canvas',
+      body: 'All four rounds live on one design canvas as real screens at phone size, so directions are compared on the same screens rather than in separate files.',
+      steps: [
+        { tool: 'Claude · HTML design canvas', title: 'Screens as live pages', body: 'Each direction is a set of real screens at iPhone size on one set of tokens.' },
+        { tool: 'Club Lime campaign', title: 'From the posters', body: 'Halftone dots, italic headlines and stat blocks came from the brand’s posters, with a free typeface standing in for the poster face.' },
+        { tool: 'Round notes', title: 'What to try next', body: 'Each round ends with what changed and two or three things to try next, so feedback lands on a specific screen.' },
+        { tool: 'Streak canvas', title: 'One worked example', body: 'The streak screens and every state of the card share one example, so a reviewer can check that the dates add up.' },
+      ],
+    },
+    outcome: {
+      title: 'Where it stands',
+      body: [
+        'Round four is the current direction. The streak’s open rules, such as what earns a protected week and which visits count, are written down as questions for the business rather than guessed on a screen.',
+        'Nothing here has shipped yet, so there are no numbers to show.',
+      ],
+    },
+  },
+
   {
     slug: 'viva-echarge',
     title: 'Viva eCharge',
@@ -158,189 +476,6 @@ export const projects: Project[] = [
       body: [
         'Concept and specification, October 2026. The app is in development and nothing has shipped, so there are no usage numbers to show yet.',
         'What I would watch after launch: time from scan to charging, the share of sessions completed as a guest, and how many support contacts mention the card hold.',
-      ],
-    },
-  },
-
-  {
-    slug: 'zoo-fit',
-    title: 'Zoo Fit',
-    short: 'Member app, five brands',
-    kind: 'Multibrand gym member app · iOS, Android and web',
-    platforms: 'iOS, Android, web',
-    color: '#e2f76c',
-    client: 'Viva Leisure',
-    role: 'Lead Product Designer',
-    year: '2026',
-    status: 'Five brands on one codebase',
-    summary:
-      'Viva Leisure runs several gym brands, and each had its own member app. I led the design system that folded them into one Flutter app, where a brand is a short list of differences on top of a shared base.',
-    stage: '#151515',
-    loop: { src: asset('/media/zoofit'), note: 'Real UI, captured from the prototype' },
-    preview: [
-      { src: brand('zoo'), bg: '#1a1a1a', alt: 'Zoo Fit sign-in screen' },
-      { src: brand('plus'), bg: '#0b2d7a', alt: 'Plus Fitness sign-in screen' },
-      { src: brand('clublime'), bg: '#e3e6df', alt: 'Club Lime sign-in screen' },
-      { src: brand('hiit'), bg: '#101012', alt: 'HIIT Republic sign-in screen' },
-      { src: brand('worldgym'), bg: '#e6e4e1', alt: 'World Gym sign-in screen' },
-    ],
-    headline: ['One app, five brands,', 'and none of them looks borrowed'],
-    lede: 'A Zoo Fit member and a Club Lime member do the same things in their gym’s app: open the door, check their membership, sort out a payment. They used to do it in separate apps, designed, built and fixed one brand at a time. The job was one app that every brand could call its own.',
-    hero: {
-      shots: [
-        { src: brand('zoo'), alt: 'Zoo Fit sign-in: yellow on charcoal', caption: 'Zoo Fit' },
-        { src: brand('plus'), alt: 'Plus Fitness sign-in: blue mesh with volt buttons', caption: 'Plus Fitness' },
-        { src: brand('clublime'), alt: 'Club Lime sign-in: light ground, lime button with a black label', caption: 'Club Lime' },
-        { src: brand('hiit'), alt: 'HIIT Republic sign-in: near-black with orange buttons', caption: 'HIIT Republic' },
-        { src: brand('worldgym'), alt: 'World Gym sign-in: light ground with red buttons', caption: 'World Gym' },
-      ],
-      note: 'The same sign-in screen in five brands, captured from the current build',
-    },
-    context: {
-      title: 'Five apps doing one job',
-      body: [
-        'Each brand shipped its own member app. Zoo Fit’s was written in SwiftUI for iPhone, and Android needed its own work. Every fix had to be designed and built again for the next brand, and the apps drifted apart.',
-        'Plus Fitness shows how far. Its app had one “primary” colour doing two jobs, so the brand blue landed on buttons where the volt belonged, and the app read blue-on-black in some places and volt-on-black in others.',
-      ],
-    },
-    myRole: [
-      'I led the multibrand design system: the token architecture, how each brand sits on the shared base, and the review of every brand’s screens.',
-      'The engineering team rebuilt the app in Flutter. The code is theirs.',
-    ],
-    problem: {
-      title: 'Five brand books that disagree',
-      body: 'Brand guidelines are written one brand at a time, mostly for posters and websites. Put five of them on the same screens and they argue: one brand is dark only, one is light only, one can use its colour as text and another cannot. The system had to let each brand be itself without a single screen asking which brand it is in.',
-      points: [
-        { title: 'No screen asks which brand it is in', body: 'A brand is data. A new need becomes a new role in the system, never an “if Plus Fitness” in a screen.' },
-        { title: 'Each platform feels like itself', body: 'iPhone members expect iOS. Android members expect Android.' },
-        { title: 'A theme never changes what a member can do', body: 'Nor which account they are signed in to.' },
-        { title: 'Guidelines move', body: 'Club Lime received new brand guidelines in November 2026, in the middle of the project.' },
-      ],
-    },
-    decisions: [
-      {
-        title: 'Zoo is the base. Every other brand is a list of differences.',
-        body: 'The shared design language was drawn on Zoo Fit first, so Zoo’s own brand file is almost empty: its yellow, its two typefaces, and a pink and mint pair kept for chips. Every other brand states only what it changes and inherits whatever it leaves out. A new brand is a working app from the first day and becomes itself one decision at a time.',
-        shots: [],
-        table: {
-          caption: 'What each brand states. Everything else comes from the base.',
-          head: ['Zoo Fit', 'Plus Fitness', 'Club Lime', 'HIIT Republic', 'World Gym'],
-          rows: [
-            {
-              label: 'Identity',
-              cells: [
-                { swatch: '#E2F76C', text: 'Yellow' },
-                { swatch: '#2533D5', text: 'PF Blue' },
-                { swatch: '#17350D', text: 'Avocado' },
-                { swatch: '#F53D13', text: 'Orange' },
-                { swatch: '#ED334A', text: 'Red' },
-              ],
-            },
-            {
-              label: 'Buttons',
-              cells: [
-                { swatch: '#E2F76C', text: 'Yellow' },
-                { swatch: '#D6FF00', text: 'Volt' },
-                { swatch: '#82FA00', text: 'Lime, black label' },
-                { swatch: '#F53D13', text: 'Orange, white label' },
-                { swatch: '#CC092F', text: 'Deep red' },
-              ],
-            },
-            { label: 'Display type', cells: ['WS Modern Ephemera', 'Bicyclette', 'HAL Gap', 'Unbounded', 'Libre Baskerville'] },
-            { label: 'Text type', cells: ['System', 'Gilroy', 'Hanken Grotesk', 'Inter', 'Montserrat'] },
-            { label: 'Card corners', cells: ['22 px', '12 px', '24 px', '6 px', '4 px'] },
-            { label: 'Schemes', cells: ['Dark only', 'Dark and light', 'Light only', 'Dark only', 'Dark and light'] },
-          ],
-        },
-      },
-      {
-        title: 'Split who you are from what you press.',
-        body: 'Every brand used to have one primary colour, asked to be both the logo and the button. I split the slot into identity and action, and every brand now states both, even when they are the same colour. On Plus Fitness the blue marks the brand and volt marks every button.',
-        shots: [{ src: brand('plus'), alt: 'Plus Fitness sign-in with a blue mesh and volt buttons', caption: 'Plus Fitness: blue identity, volt action' }],
-      },
-      {
-        title: 'A brand colour is a fill, unless it passes as text.',
-        body: 'Club Lime’s lime is the loudest thing in its guidelines, and as text on its light ground it reads at 1.2 to 1. So lime is only ever a fill: the wedge behind the tab bar, the main button under a black label. Text is black or avocado. Across every brand, text on a fill is worked out from the fill itself and coloured text gets its own contrast check. Where a brand gives its own answer, the answer wins: Zoo’s ink on yellow is a warm near-black, and HIIT Republic sets white on its orange where the formula would pick black.',
-        shots: [{ src: brand('clublime'), alt: 'Club Lime sign-in with a lime button under a black label', caption: 'Club Lime: lime as a fill only' }],
-      },
-      {
-        title: 'Light and dark belong to the brand, not the phone.',
-        body: 'Every brand inherits a complete light and dark palette, but not every brand ships both. Zoo Fit’s design language is dark and has no signed-off light version, so the app never shows Zoo in light, whatever the phone or a saved setting says. HIIT Republic is a near-black screen with a photograph behind the greeting; on a pale screen it would be a different brand, so it stays dark too. Club Lime’s new guidelines are light only. Where a brand ships both, members choose in Settings.',
-        shots: [
-          { src: brand('zoo'), alt: 'Zoo Fit sign-in in its dark scheme', caption: 'Zoo Fit: dark only' },
-          { src: brand('hiit'), alt: 'HIIT Republic sign-in in its dark scheme', caption: 'HIIT Republic: dark only' },
-        ],
-      },
-      {
-        title: 'One set of screens, each platform’s own frame.',
-        body: 'The screens are shared; the frame around them is not. On iPhone the tab bar and back button use Apple’s Liquid Glass, with blur and refraction set per brand. On Android the same screens sit in Material 3. A brand can turn glass off with one switch and use Material everywhere.',
-        shots: [],
-      },
-      {
-        title: 'A brand changes how the app looks, never what it does.',
-        body: 'Look, features and account are decided in three separate places. The brand file sets the look. Features come from the brand’s build and the gym’s own settings: Zoo Fit has no class timetable, and HIIT Republic has no streaks and no Coach. Sign-in and the connection to the gym’s systems are never touched by a theme, so a brand sent from the server can change a colour but can never redirect a member’s account.',
-        shots: [],
-      },
-      {
-        title: 'Layouts from the server, with the built-in screen as the floor.',
-        body: 'Brands want their own home screen, not just their own colours. Some screens can now take a layout from the server that places the screen’s own sections and fills them with the member’s data. A layout can place things but never unlock them, and if anything in it fails, the built-in screen appears instead. The test is World Gym, an experimental fifth brand: its server-driven pages name no colour and no typeface, so the same document that would arrive in Zoo’s yellow arrives in World Gym’s red.',
-        shots: [{ src: brand('worldgym'), alt: 'World Gym sign-in on a light ground with red buttons', caption: 'World Gym: the experimental fifth brand' }],
-      },
-    ],
-    chapter: {
-      label: 'Chapter',
-      title: 'Recognition, in every brand’s colours',
-      body: 'Streaks and tiers were the first large feature designed on the shared system, so they had to work in every brand from the start. The brief asked for the opposite of most habit trackers: recognise the habit, protect it when a week is missed, and never show a broken chain.',
-      points: [
-        { title: 'A missed week is protected, not punished', body: 'Milestones award freezes, and a freeze is spent automatically on the week a member misses.' },
-        { title: 'Tier follows lifetime visits, and never drops', body: 'Tier colours are the same in every brand: the tier is a programme, not a brand.' },
-        { title: 'The year view has to be earned', body: 'Below twelve weeks the card is a short road. The full year appears once there is something to see.' },
-        { title: 'Never zero by accident', body: 'While loading, the card shows no figure. While syncing, it shows the last confirmed count.' },
-      ],
-      loop: true,
-    },
-    moments: {
-      title: 'Celebrations queue, and each has its own weight',
-      body: 'Streak started, milestone, tier, badge: one at a time, in that order. The count runs for 1.2 seconds, cells light in step with it and the flame ignites last. With Reduce Motion on, every screen is complete on its final frame. These are captures of the prototype, not re-animations.',
-      items: [
-        { id: 'started', title: 'Streak started', body: 'Week one. An ember, then a flame: kindled, not exploded.', src: asset('/work/zoofit/moment-started') },
-        { id: 'milestone', title: '24 weeks in a row', body: 'The count runs up, the weeks light in order, the flame ignites last.', src: asset('/work/zoofit/moment-milestone') },
-        { id: 'badge', title: 'Badge unlocked', body: 'Drops in and lands with a ring. Lighter than a tier, because badges come often.', src: asset('/work/zoofit/moment-badge') },
-      ],
-    },
-    gallery: {
-      label: 'Screens',
-      title: 'The streak work, screen by screen',
-      body: 'From the prototype the Flutter screens were built from, themed by the same tokens the app uses.',
-      shots: [
-        { src: w('zoofit', 'home'), alt: 'Home screen with member card and a weekly streak card', caption: 'Home: your progress' },
-        { src: w('zoofit', 'streak'), alt: 'Weekly streak page with weeks, visits, freezes and a calendar', caption: 'Weekly streak' },
-        { src: w('zoofit', 'tier'), alt: 'Your tier page showing a silver medal and the tier ladder', caption: 'Your tier' },
-        { src: w('zoofit', 'achievements'), alt: 'Achievements page with earned and locked badges', caption: 'Achievements' },
-      ],
-    },
-    made: {
-      title: 'Tokens first, screens second',
-      body: 'The prototypes and the app read the same token file, so a decision about a brand is made once and shows up everywhere.',
-      steps: [
-        { tool: 'Claude · HTML prototypes', title: 'Screens as code', body: 'Home, streak, tier, achievements and the celebration moments as live pages, each switchable between brands with one parameter.' },
-        { tool: 'Design tokens', title: 'The same tokens as the app', body: 'Colour, type and radius in the prototypes come from the token file the Flutter app uses, so a brand switch in the prototype matches the build.' },
-        { tool: 'Brand preview', title: 'Every brand on every screen', body: 'A development build switches the whole app to any brand without a rebuild, so each brand was reviewed in the real app, not in a mock-up.' },
-        { tool: 'Flutter', title: 'Built from the screens', body: 'The engineering team built the app from these prototypes, with notes on what to drop on older Android phones.' },
-      ],
-    },
-    outcome: {
-      title: 'Where it stands',
-      body: [
-        'One Flutter codebase builds the member app for iOS, Android and the web. Five brands are bundled in it, and World Gym is an experiment.',
-        'There are no results I can share yet.',
-      ],
-    },
-    reflection: {
-      title: 'What I would do earlier',
-      points: [
-        { title: 'Decide what belongs to the brand before drawing a brand', body: 'In the first pass, other brands came out with Zoo’s buttons and status colours, because tokens only Zoo needed had been put in the base. Next time I would sort every token into “system” or “brand” before drawing a single brand screen.' },
-        { title: 'Guidelines are not written for apps', body: 'Club Lime’s new guidelines arrived mid-project. Because identity, action and fill were already separate, they changed one brand file rather than the screens.' },
       ],
     },
   },

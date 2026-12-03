@@ -28,7 +28,7 @@ export function Section({ label, title, children }: { label: string; title?: Rea
 
 export function Figure({ shot }: { shot: Shot }) {
   return (
-    <figure className={`shot${shot.wide ? ' shot--wide' : ''}`}>
+    <figure className={`shot${shot.wide ? ' shot--wide' : ''}${shot.half ? ' shot--half' : ''}`}>
       <div className="shot-frame">
         <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
       </div>

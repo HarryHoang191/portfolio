@@ -1,6 +1,6 @@
 # Harry Hoang — portfolio
 
-The portfolio of Harry Hoang, a product designer in Sydney. It is black and white and laid out like a Figma canvas. The four products open as a prototype flow, the work is shown as a Figma file, How I work is a FigJam board, and the case studies sit in a file browser.
+The portfolio of Harry Hoang, a product designer in Sydney. It is black and white and laid out like a Figma canvas. The six products open as two prototype flows, dashboards and phone apps, the work is shown as a Figma file, How I work is a FigJam board, and the case studies sit in a file browser.
 
 Every screen and loop on the site comes from the real prototypes and builds. Nothing is a mock-up.
 
@@ -35,7 +35,7 @@ npm run build      # type-check, then build into dist/
 
 ## Media
 
-The loops were rendered with [Remotion](https://www.remotion.dev/) from the real product UI. The screens were captured from the prototypes and the app builds.
+The loops were rendered with [Remotion](https://www.remotion.dev/) from the real product UI. The screens were captured from the prototypes, the design files and the app builds. The Hamlet, Talent Hub and LC Pharmacy images come from Harry's earlier portfolio (`npm run images`).
 
 The capture and render workspace is not in this repo, because it reads private work folders. In a clone, `npm run loops` and `npm run media` will not run. The finished files are already in `public/`.
 
@@ -54,7 +54,7 @@ The code is under the [MIT License](LICENSE).
 The license does not cover the content:
 
 - the product screens, loops and case-study images;
-- the names and logos of Viva eCharge, Zoo Fit and the other gym brands, Supp Society and LC Pharmacy;
+- the names and logos of Hamlet, Talent Hub, Club Lime, Viva eCharge, Supp Society and LC Pharmacy;
 - the portrait.
 
 These belong to their owners. Please don't reuse them.

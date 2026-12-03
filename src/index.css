@@ -558,7 +558,11 @@ ol {
   }
 }
 
-/* The hero's picture: the four products as one prototype flow. */
+/* The hero's picture: two prototype flows, the dashboards above the phone apps. */
+.flows {
+  display: grid;
+  gap: clamp(36px, 6vh, 64px);
+}
 .flow {
   --gap: clamp(28px, 4.2vw, 64px);
   display: grid;
@@ -630,6 +634,13 @@ ol {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* Desktop products: two wide frames, each as wide as two phone frames and the gap between them. */
+.flow--desk {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flow--desk .flow-screen {
+  aspect-ratio: 16 / 10;
 }
 /* A prototype connection: a handle on this frame's edge, a line, an arrow at the next frame. */
 .flow-link {
@@ -711,6 +722,9 @@ ol {
   .flow-item {
     flex: 0 0 min(62vw, 290px);
     scroll-snap-align: start;
+  }
+  .flow--desk .flow-item {
+    flex-basis: min(84vw, 520px);
   }
 }
 
@@ -1961,6 +1975,11 @@ button.fg-layer[aria-pressed='true'] {
   aspect-ratio: 4 / 5;
   overflow: hidden;
 }
+/* A dashboard's loop is a 16:10 screen, wider than a phone card. */
+.stage-loop.is-desk {
+  width: min(1040px, 100% - 2 * var(--pad));
+  aspect-ratio: 16 / 10;
+}
 .stage-loop video,
 .chapter-loop video {
   position: absolute;
@@ -2146,6 +2165,15 @@ button.fg-layer[aria-pressed='true'] {
 }
 .shots--wide .shot {
   width: 100%;
+}
+/* Two smaller desktop screens (sheets, dialogs) share a row. */
+.shots--wide .shot--half {
+  width: calc(50% - 10px);
+}
+@media (max-width: 599px) {
+  .shots--wide .shot--half {
+    width: 100%;
+  }
 }
 .shot-frame {
   position: relative;
@@ -2379,6 +2407,10 @@ button.fg-layer[aria-pressed='true'] {
   width: clamp(96px, 12vw, 172px);
   aspect-ratio: 4 / 5;
   overflow: hidden;
+}
+.next-shot.is-desk {
+  width: clamp(150px, 20vw, 280px);
+  aspect-ratio: 16 / 10;
 }
 .next-shot img {
   width: 100%;
